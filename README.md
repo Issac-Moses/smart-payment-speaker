@@ -1,6 +1,6 @@
 # Smart Payment Announcement Speaker (Bluetooth Edition)
 
-![Banner Image](docs/images/banner.png)
+
 
 ## Project Description
 
@@ -18,13 +18,13 @@ A completely wireless, robust smart speaker system that reads BharatPe app notif
 
 ## Architecture
 
-![Architecture Diagram](docs/images/architecture.png)
+
 
 `BharatPe App ➔ Android Notification ➔ MacroDroid ➔ Supabase REST API ➔ ESP32 DevKit V1 ➔ Bluetooth A2DP ➔ ROCK LIGHT S208 Speaker`
 
 ## Folder Structure
 
-![Folder Structure Diagram](docs/images/folder_structure.png)
+
 
 - `/frontend`: Web dashboard (HTML/CSS/JS).
 - `/supabase`: SQL schema for the database.
