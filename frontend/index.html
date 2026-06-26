@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>தேவா கிருபை கூல்பார் — முகப்பு</title>
+    <meta name="description" content="தேவா கிருபை கூல்பார் பணப் பரிவர்த்தனை அமைப்பு">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">❄️</div>
+                <div class="brand-text">
+                    <h1 id="shopName">தேவா கிருபை கூல்பார்</h1>
+                    <p class="mono">பணப் பரிவர்த்தனை அறிவிப்பு அமைப்பு</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="esp-status" id="espStatus">
+                    <span class="esp-dot" id="espDot"></span>
+                    <span id="espStatusText">சாதனத்தை சரிபார்க்கிறது...</span>
+                </div>
+                <div class="live-clock" id="liveClock"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <!-- Earnings Section -->
+        <section class="section">
+            <div class="section-title">
+                <span class="section-icon">📊</span>
+                வருவாய் சுருக்கம்
+            </div>
+            <div class="earnings-grid">
+                <div class="earn-card panel">
+                    <div class="screws"></div>
+                    <div class="vents"><div class="vent-slot"></div><div class="vent-slot"></div><div class="vent-slot"></div></div>
+                    <div class="earn-label">இன்றைய வருவாய்</div>
+                    <div class="earn-value">₹<span id="dailyEarning">0</span></div>
+                    <div class="earn-sub"><span id="dailyCount">0</span> பரிவர்த்தனைகள்</div>
+                </div>
+                <div class="earn-card panel">
+                    <div class="screws"></div>
+                    <div class="earn-label">இந்த வாரம்</div>
+                    <div class="earn-value">₹<span id="weeklyEarning">0</span></div>
+                    <div class="earn-sub">கடந்த 7 நாட்கள்</div>
+                </div>
+                <div class="earn-card panel">
+                    <div class="screws"></div>
+                    <div class="earn-label">இந்த மாதம்</div>
+                    <div class="earn-value">₹<span id="monthlyEarning">0</span></div>
+                    <div class="earn-sub" id="monthName">இந்த மாதம்</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Row -->
+        <section class="section">
+            <div class="section-title">
+                <span class="section-icon">⚡</span>
+                இன்றைய புள்ளிவிவரங்கள்
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card panel interactive">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-body">
+                        <div class="stat-label">மொத்த வசூல்</div>
+                        <div class="stat-value">₹<span id="totalAmount">0.00</span></div>
+                    </div>
+                </div>
+                <div class="stat-card panel interactive">
+                    <div class="stat-icon">🧾</div>
+                    <div class="stat-body">
+                        <div class="stat-label">பரிவர்த்தனைகளின் எண்ணிக்கை</div>
+                        <div class="stat-value" id="paymentCount">0</div>
+                    </div>
+                </div>
+                <div class="stat-card panel interactive">
+                    <div class="stat-icon">🕐</div>
+                    <div class="stat-body">
+                        <div class="stat-label">கடைசி பரிவர்த்தனை</div>
+                        <div class="stat-value small" id="lastPaymentTime">--</div>
+                    </div>
+                </div>
+                <div class="stat-card panel interactive">
+                    <div class="stat-icon">📣</div>
+                    <div class="stat-body">
+                        <div class="stat-label">கடைசி தொகை</div>
+                        <div class="stat-value">₹<span id="lastAmount">0</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Chart -->
+        <section class="section panel">
+            <div class="screws"></div>
+            <div class="section-title">
+                <span class="section-icon">📈</span>
+                வாராந்திர வருவாய் பகுப்பாய்வு
+            </div>
+            <div class="chart-container">
+                <canvas id="earningsChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Live Feed + History -->
+        <div class="bottom-grid">
+
+            <!-- Live Feed -->
+            <section class="section panel">
+                <div class="screws"></div>
+                <div class="section-title">
+                    <span class="section-icon">🔴</span>
+                    நேரலை
+                    <span class="live-badge">LIVE</span>
+                </div>
+                <div class="feed-list" id="feedList">
+                    <div class="empty-state">
+                        <div class="empty-icon">🤫</div>
+                        <div>இன்று இன்னும் பரிவர்த்தனைகள் இல்லை.</div>
+                        <div class="empty-sub">பரிவர்த்தனைகள் இங்கு உடனடியாக தோன்றும்.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transaction History -->
+            <section class="section panel">
+                <div class="screws"></div>
+                <div class="section-title" style="justify-content: space-between;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="section-icon">📋</span>
+                        பரிவர்த்தனை வரலாறு
+                    </div>
+                    <div class="history-toolbar">
+                        <input type="date" id="filterStartDate" class="date-input" title="தொடக்க தேதி">
+                        <span style="font-size: 12px; color: var(--text-muted); font-weight:700;">முதல்</span>
+                        <input type="date" id="filterEndDate" class="date-input" title="முடிவு தேதி">
+                        <button class="action-btn primary" id="exportBtn" title="CSV ஆக பதிவிறக்கு">📥 CSV</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="history-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>நேரம்</th>
+                                <th>தொகை</th>
+                                <th>பரிவர்த்தனை எண்</th>
+                                <th>நிலை</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <tr><td colspan="4" class="empty-state">பரிவர்த்தனைகள் எதுவும் இல்லை.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <button class="action-btn" id="prevPageBtn" disabled>&#8592; முந்தைய</button>
+                    <span class="page-info" id="pageInfo">பக்கம் 1 இல் 1</span>
+                    <button class="action-btn" id="nextPageBtn" disabled>அடுத்த &#8594;</button>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 <strong>தேவா கிருபை கூல்பார்</strong> &nbsp;|&nbsp; SUPABASE + ESP32</p>
+    </footer>
+
+    <audio id="notificationSound" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA" preload="auto"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
