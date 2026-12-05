@@ -1,6 +1,8 @@
 # Smart Payment Announcement Speaker (Bluetooth Edition)
 
+![Dashboard](docs/screenshot.png)
 
+> Live dashboard — Tamil UI, reading real transactions from Supabase.
 
 ## Project Description
 
@@ -18,9 +20,24 @@ A completely wireless, robust smart speaker system that reads BharatPe app notif
 
 ## Architecture
 
+```
+ BharatPe App
+      │  payment notification
+      ▼
+ Android (MacroDroid)
+      │  HTTP POST  /rest/v1/transactions
+      ▼
+ Supabase (Postgres + REST)
+      │  polled every few seconds
+      ▼
+ ESP32 DevKit V1 ── Bluetooth A2DP ──▶ ROCK LIGHT S208 Speaker
+      │
+      └──▶ Web dashboard (frontend/) reads the same rows
+```
 
-
-`BharatPe App ➔ Android Notification ➔ MacroDroid ➔ Supabase REST API ➔ ESP32 DevKit V1 ➔ Bluetooth A2DP ➔ ROCK LIGHT S208 Speaker`
+One detail worth knowing: the ESP32 has a single antenna shared by WiFi and
+Bluetooth, so polling is paused while audio plays and resumes afterwards. Last
+announced transactions are kept in NVRAM so a reboot does not re-speak them.
 
 ## Folder Structure
 
